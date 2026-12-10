@@ -21,13 +21,15 @@ a public cost source exists.
 
 PACKAGE CONTENTS
 ----------------
-  Data Product.pdf        screenshots of every page and key views, in page order,
-                          one-line caption each
+  Data Product.pdf        submitted separately as WejustYolo_static_dashboard
+                          (29 Nov screenshots; 10 Dec wording updates apply
+                          to the live dashboard)
   README.txt              this file
   source/                 the code repository (without the Python environment)
   source/data/raw         the original downloaded datasets
   source/data/processed   the cleaned data the dashboard reads (CSV, plus
                           districts.geojson and two Ookla parquet files)
+  source/CHANGELOG_FINALS.md  full change log (10 Dec 2026)
 
 
 ================================================================================
@@ -95,12 +97,14 @@ B. PAGE-BY-PAGE GUIDE (follow the menu from top to bottom)
 
   1. OVERVIEW
     - "Start here" box: three key findings, and a link that opens the Sarawak
-      map at Sarawak's highest-need district. The share of rural settlements
-      servable through existing networks is labelled "types A + E: network
-      nearby + good mobile signal" and carries a caution that it is probably
-      too high (our 2 km school check flags 786 schools as having no fixed
-      broadband nearby, about 33% fewer than the 1,180 schools without fibre
-      that Parliament lists for these 6 states; in Sarawak, 443 vs 759).
+      map at Sarawak's highest-need district. Finding 2 notes that around 8 in
+      10 rural settlements nationally (7 in 10 in Sarawak) appear servable
+      through existing networks (types A + E: network nearby + good mobile
+      signal), with a caution note: this share is probably too high because our
+      2 km school check flags 786 schools as having no fixed broadband nearby,
+      about 33% fewer than the 1,180 schools without fibre that Parliament
+      (Hansard) lists for these 6 states (443 vs 759 in Sarawak). A network
+      within 2 km does not guarantee the village itself is connected.
     - "Covered is not the same as connected": the network reaches 99.71% of
       populated areas (mainly outdoor), yet some rural homes are still offline.
       Two different indicators, not a measured gap.
@@ -108,8 +112,11 @@ B. PAGE-BY-PAGE GUIDE (follow the menu from top to bottom)
       rural fixed broadband.
     - Tabs:
         * "What would close the gap" (opens first: a bar of where the rural
-          settlements fall by type, a collapsible "How settlements are grouped"
-          flow, and the settlement-type table; switch All Malaysia / Sarawak)
+          settlements fall by type — types A + E — with the Hansard caution
+          note underneath, a collapsible "How settlements are grouped" flow,
+          and the settlement-type table where Type C shows "Not costed yet:
+          we don't have a reliable Malaysian small-cell price"; switch All
+          Malaysia / Sarawak)
         * "By state"
         * "Urban vs rural"
         * "Trend" (pick an area and indicator)
@@ -121,7 +128,8 @@ B. PAGE-BY-PAGE GUIDE (follow the menu from top to bottom)
     - "3D terrain" (default): every dot is a rural settlement (one per rural
       school, named after it), coloured by settlement type. Hover a dot for its
       type, candidate technologies, mobile signal, terrain, straight-line
-      distance to road, people (est., district average) and cost. Drag to pan, scroll to zoom, right-drag (or two fingers)
+      distance to road (not along roads), people without home internet (est.,
+      district average) and cost. Drag to pan, scroll to zoom, right-drag (or two fingers)
       to tilt.
     - Click a district, or pick one in the list under the map, to zoom to it.
       "Open <district> in District profile" goes to its full page.
@@ -130,7 +138,8 @@ B. PAGE-BY-PAGE GUIDE (follow the menu from top to bottom)
       Connectivity Gap Index). Colour by the largest group of rural people
       without home internet, or by the share of settlements needing take-up
       support.
-    - "Table view" lists every district with a CSV download.
+    - "Table view" lists every district with a CSV download (including the
+      types A + E overstatement caution note).
 
     >> Try: pick Kanowit -> "Open Kanowit in District profile".
 
@@ -144,17 +153,16 @@ B. PAGE-BY-PAGE GUIDE (follow the menu from top to bottom)
            percentile range. Small-sample districts show a low-confidence
            warning in plain words first.
         2. One card per settlement type (settlements, people offline (est.,
-           district average), candidate technologies, cost or "not costed";
-           type C reads "Not costed yet: we don't have a reliable Malaysian
-           small-cell price.").
+           district average), candidate technologies, cost or "Not costed yet:
+           we don't have a reliable Malaysian small-cell price" for Type C).
         3. Checks to make on the ground. The box shows no tower-or-satellite
            total.
       "Download action plan (CSV)" gives one row per rural settlement
       (cost-basis columns cost_basis_main and cost_basis_lite are for costing
       only).
     - Tabs:
-        * "Settlements" (every rural settlement by school name, sortable, CSV;
-          road column "Straight-line to road (km)")
+        * "Settlements" (every rural settlement by school name, with column
+          "Straight-line to road (km)", sortable, CSV)
         * "Households & speeds" (household access with margin of error, speeds,
           context)
         * "Need score" (rank, range and the four indicators)
@@ -167,8 +175,8 @@ B. PAGE-BY-PAGE GUIDE (follow the menu from top to bottom)
   4. SCHOOLS
     - Schools without fibre by state, as stated in Parliament (Hansard,
       11 Nov 2026).
-    - Map of MOE schools; pick a state. Switch on the "screening layer" to see
-      schools with no fixed-broadband test nearby (low confidence). The table
+    - Map of MOE schools (June 2022 list); pick a state. Switch on the "screening
+      layer" to see schools with no fixed-broadband test nearby (low confidence). The table
       beside it compares that screen with Parliament's figures.
 
 
@@ -188,11 +196,10 @@ B. PAGE-BY-PAGE GUIDE (follow the menu from top to bottom)
       without a nearby network were served by towers or satellite only;
       sensitivity cases are listed inside the panel.
     - Budget planner: move the slider to set a five-year budget; districts are
-      funded in order of need. A screening tool, not a funding recommendation.
-      Type C villages use tower/satellite costs as a stand-in, so this is an
-      upper estimate. Small cells would likely be cheaper, but have no
-      reliable Malaysian price yet.
-
+      funded in order of need (types B, C, D and E). Type C villages use
+      tower/satellite costs as a stand-in, so this is an upper estimate; small
+      cells would likely be cheaper, but have no reliable Malaysian price yet.
+      A screening tool, not a funding recommendation.
 
   ---- ABOUT THE DATA ----
 
@@ -203,7 +210,7 @@ B. PAGE-BY-PAGE GUIDE (follow the menu from top to bottom)
       limitations.
 
   Every page ends with its sources, the data years used and the date last
-  updated.
+  updated (10 Dec 2026).
 
 
 C. RUN IT ON YOUR OWN COMPUTER
@@ -251,35 +258,36 @@ C. RUN IT ON YOUR OWN COMPUTER
     household internet access measure different things. We show them side by
     side and never subtract them into a "gap".
 
-  - PROXIES: "fixed network nearby", mobile signal quality and the schools
-    screen come from where people ran Ookla speed tests, not from operator
-    coverage maps. Many test tiles hold only a few tests. Terrain is a mean
-    slope from a ~38 m elevation model; road distance is measured in a
-    straight line to the nearest mapped road, not along roads. Rivers and
+  - PROXIES MAY OVERSTATE "NETWORK NEARBY": "fixed network nearby" (types A + E),
+    mobile signal quality and the schools screen come from where people ran
+    Ookla speed tests, not from operator coverage maps. Caution: our 2 km
+    school check flags 786 schools as having no fixed broadband nearby, about
+    33% fewer than the 1,180 schools without fibre that Parliament (Hansard)
+    lists for these 6 states (443 vs 759 in Sarawak). A network within 2 km
+    does not guarantee the village itself is connected.
+
+  - ROAD DISTANCE & TERRAIN: terrain is a mean slope from a ~38 m elevation
+    model; road distance is shown as "Straight-line to road (km)" — measured in
+    a straight line to the nearest mapped road, not along roads. Rivers and
     terrain are not counted, so real travel is usually longer.
 
-  - "SERVABLE THROUGH EXISTING NETWORKS" (types A + E: network nearby + good
-    mobile signal) IS PROBABLY TOO HIGH: our 2 km school check flags 786
-    schools as having no fixed broadband nearby, about 33% fewer than the
-    1,180 schools without fibre that Parliament (Hansard) lists for these 6
-    states. In Sarawak, the check flags 443 schools vs 759 in Hansard. A
-    network within 2 km does not guarantee the village itself is connected.
-
-  - ESTIMATES: costs, people without home internet per settlement, settlement
-    types, people reached per RM1m and school flags are our estimates (labelled
-    Indicative or Low confidence). Each rural MOE school stands for one
-    settlement. Village size is estimated by splitting the district's offline
-    rural households equally across its rural schools (a district average).
-    Real villages vary, so some may fall on the other side of the 144
-    unconnected-household tower break-even (Residential satellite plan).
+  - VILLAGE SIZE & ESTIMATES: costs, people without home internet per settlement,
+    settlement types, people reached per RM1m and school flags are our
+    estimates (labelled Indicative or Low confidence). Village size is
+    estimated by splitting the district's offline rural households equally
+    across its rural schools (a district average). Real villages vary, so some
+    may fall on the other side of the 144 unconnected-household tower
+    break-even (Residential satellite plan).
 
   - COSTS ONLY WHERE A PUBLIC UNIT COST WAS FOUND (tower, satellite, a retail
-    FWA plan). Take-up support, community Wi-Fi and microwave links are "not
-    costed (no public cost source)"; type C (small cell or community Wi-Fi) is
-    "not costed yet: we don't have a reliable Malaysian small-cell price". So
-    costs are never added up across settlement types. The tower-vs-satellite total is a reference: the
-    cost if every settlement without a nearby network were served by towers or
-    satellite only.
+    FWA plan). Small cells (Type C) are "Not costed yet: we don't have a
+    reliable Malaysian small-cell price." Take-up support, community Wi-Fi and
+    microwave links also have no public cost source, so costs are never added
+    up across settlement types. In the Where to invest budget planner, Type C
+    villages use tower/satellite costs as a stand-in (an upper estimate). The
+    tower-vs-satellite total (RM0.44bn) is a reference: the cost if every
+    settlement without a nearby network were served by towers or satellite
+    only.
 
   - THE SCHOOLS SCREEN IS LOW CONFIDENCE: against Parliament's figures it is off
     by a large margin at state level (the error is shown on the Schools and
@@ -293,12 +301,10 @@ C. RUN IT ON YOUR OWN COMPUTER
     are public, so the dashboard cannot model line-of-sight or indoor
     connectivity. The 3D terrain is context only.
 
-  - DATA YEARS DIFFER: DOSM ICTHS 2021-2025, Ookla 2026 Q3, MOE school list
-    June 2022, Census 2020, OpenStreetMap Nov 2026, Hansard 11 Nov 2026 (every
-    page footer lists them).
-
-  - SCHOOL LIST AGE: School list: MOE, June 2022. Some schools may have opened,
-    closed or changed since then.
+  - SCHOOL LIST AGE & DATA YEARS: School list: MOE, June 2022. Some schools may
+    have opened, closed or changed since then. Other datasets cover DOSM ICTHS
+    2021-2025, Ookla 2026 Q3, Census 2020, OpenStreetMap Nov 2026, and Hansard
+    11 Nov 2026 (every page footer lists them).
 
   - LICENCES: Ookla open data and EOxCloudless imagery are CC BY-NC-SA 4.0
     (non-commercial use only); OpenStreetMap data is ODbL (district boundaries
@@ -309,5 +315,65 @@ C. RUN IT ON YOUR OWN COMPUTER
     expert feedback from a telecom industry expert (Nov 2026). Candidate
     technologies are a screening list, not a recommendation; a site survey
     decides.
+```
+
+================================================================================
+5.5  CHANGELOG
+================================================================================
+
+  2026-12-10  (Branch: finals-wording-notes | MDIT 2026 Datathon finals)
+  ----------------------------------------------------------------------------
+  Wording and label clarifications only. No data, calculations, models, weights
+  or hashes of data/processed/ were changed (33 pytest checks pass; key figures
+  such as ~8 in 10 nationally / ~7 in 10 in Sarawak for types A + E, RM0.44bn
+  reference cost, Kanowit rank #1, and RM131.5m budget planner output of 11
+  districts / 32,483 people remain unchanged). Data Product.pdf reflects the
+  29 Nov submission; the updates below apply to the live dashboard.
+
+  1. "Network nearby" (types A + E) caution note:
+     Added explicit "types A + E" labels and a caution note that the share is
+     probably too high — our 2 km school check flags 786 schools without fixed
+     broadband nearby, about 33% fewer than the 1,180 schools without fibre
+     listed in Parliament (Hansard) across the 6 states (443 vs 759 in
+     Sarawak). A network within 2 km does not guarantee the village itself is
+     connected.
+
+  2. Type C costing & budget planner upper estimate:
+     Updated Type C cost wording to "Not costed yet: we don't have a reliable
+     Malaysian small-cell price." Clarified in the Where to invest budget
+     planner that Type C villages use tower/satellite costs as a stand-in
+     (an upper estimate).
+
+  3. Village size equal-split & break-even note:
+     Clarified that people offline per settlement is a district average
+     ("est., district average") estimated by splitting offline rural households
+     equally across rural schools, noting real villages vary and may fall on
+     either side of the 144 unconnected-household tower break-even
+     (Residential satellite plan).
+
+  4. Straight-line road distance & river/terrain caveat:
+     Renamed the settlements table column to "Straight-line to road (km)"
+     (and updated the Type D threshold label to "> 5 km straight-line distance
+     to road"), noting distances are measured in a straight line rather than
+     along roads and do not count rivers or terrain (real travel is usually
+     longer).
+
+  5. MOE school list date & time gap:
+     Standardized school-list labels to "MOE school list (June 2022)" and added
+     notes that some schools may have opened, closed or changed since June 2022.
+
+  6. Label & typo fixes:
+     Fixed Sarawak map view-toggle text ("Need score blocks view"), aligned
+     "types A + E" phrasing, updated Where to invest rank-table caption to
+     "People-reached-per-RM1m rank range", clarified unit cost table "(Lite
+     RM129)", and updated page footers to "Last updated 10 Dec 2026".
+
+  Not changed in this release (planned for after the competition):
+  - Village size from WorldPop, Meta HRSL or OSM building footprints instead
+    of splitting households equally across schools.
+  - State-level calibration of the "network nearby" proxy against Hansard.
+  - Type C costs from ASEAN micro-cell and community Wi-Fi benchmarks.
+  - Routing distance along OpenStreetMap roads instead of straight-line km.
+  - Updated MOE school list beyond June 2022 and licensed tower/fibre data.
 
 ================================================================================
